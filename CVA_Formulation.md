@@ -9,7 +9,7 @@ CVA ≈ LGD ∑ᵢ DF(tᵢ) · E[E(tᵢ) · ΔPDᵢ]
 -  DF(tᵢ) = discount factor  
 -  E(tᵢ) = positive exposure at time \(t_i\)  
 -  ΔPDᵢ= PD(t_i) - PD(t_{i-1}) = S(t_{i-1}) - S(t_i)\), the prob of default between t_i and t_(i-1)
--  E[....], meaans expection
+-  E[....], expection
 
 if E(tᵢ) and ΔPDᵢ are independent(aka, no wrong-way risk),
 thus, 
