@@ -1,0 +1,38 @@
+Extended Least Squares Monte Carlo (LSMC) on Embedded American/Bermudan.
+
+Typical Products: Bermuda style callable swaps 
+LMSC advantage over FDM: works better if multiple factors(FDM cannot scale with multi dimension>2)
+what is known(or predefined) for simulation: rate model, execution dates, strike
+Purpose of Extended Least Squares regression(2 regressions): they are used for decision making, either execution or continue
+
+
+simulation process(simplified example of Bermuda callable swap):
+4 simulation paths for rates
+set 4 option execution dates d1, d2, d3, d4(final one)
+start date d0
+strike C
+
+rates:
+         d0  d1    d2    d3    d4
+path1 |      r11   r12    r13   r14 |
+path2 |      to fill |
+path3 |      to fill |
+path4 |      to fill |
+
+swap value:
+         d0   d1    d2    d3    d4
+path1 | s10   s11   s12   s13   s14 |
+path2 |      to fill |
+path3 |      to fill |
+path4 |      to fill |
+
+
+on d4(the final execution date)
+
+1 regression
+
+
+
+
+
+
