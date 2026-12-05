@@ -23,28 +23,28 @@ Contractual call price: C.
 Swap maturity date: T ≥ d4.
 
 
-rates:
-         d0   d1    d2    d3    d4
-path1 | r10  r11   r12   r13   r14 |
-path2 |      to fill |
-path3 |      to fill |
-path4 |      to fill |
+Rates:
+          d0    d1    d2    d3    d4
+path1 |  r10   r11   r12   r13   r14  |
+path2 |  r20   r21   r22   r23   r24  |
+path3 |  r30   r31   r32   r33   r34  |
+path4 |  r40   r41   r42   r43   r44  |
 
 
-swap values:
-         d0   d1    d2    d3    d4
-path1 | s10   s11   s12   s13   s14 |
-path2 |      to fill |
-path3 |      to fill |
-path4 |      to fill |
+Swap values:
+          d0    d1    d2    d3    d4
+path1 |  s10   s11   s12   s13   s14  |
+path2 |  s20   s21   s22   s23   s24  |
+path3 |  s30   s31   s32   s33   s34  |
+path4 |  s40   s41   s42   s43   s44  |
 
 
-callable values:
-         d0   d1    d2    d3    d4
-path1 | c10   c11   c12   c13   c14 |
-path2 |      to fill |
-path3 |      to fill |
-path4 |      to fill |
+Callable values (embedded option values):
+          d0    d1    d2    d3    d4
+path1 |  c10   c11   c12   c13   c14  |
+path2 |  c20   c21   c22   c23   c24  |
+path3 |  c30   c31   c32   c33   c34  |
+path4 |  c40   c41   c42   c43   c44  |
 
 
 
