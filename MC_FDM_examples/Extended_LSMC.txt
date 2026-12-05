@@ -19,7 +19,8 @@ path2 |      to fill |
 path3 |      to fill |
 path4 |      to fill |
 
-swap value:
+
+swap values:
          d0   d1    d2    d3    d4
 path1 | s10   s11   s12   s13   s14 |
 path2 |      to fill |
@@ -27,9 +28,28 @@ path3 |      to fill |
 path4 |      to fill |
 
 
-on d4(the final execution date)
+callable values:
+         d0   d1    d2    d3    d4
+path1 | c10   c11   c12   c13   c14 |
+path2 |      to fill |
+path3 |      to fill |
+path4 |      to fill |
 
-1 regression
+
+
+on d4(the final execution date)
+for each path, the on-going rates are known, remaining interest pays are known, thus swap values are known on d4, then the execution values(max(swap value - strike, 0)) are known,
+then 1 regression(it could be linear, polynomial, or other types) of execution values(on d4) against rates levels(on d4) is done, thus given a certain rate level, we know the expected execution value of the callable.
+for each path on d4, make the decision of executing the callable or not based on if expected execution value >0 or not. then callable values on d4 are updated correspondingly.
+
+
+on d3
+for each path, the on-going rates are known, remaining interest pays(before d4) are known, thus swap values are known on d3, then the execution values(max(swap value - strike, 0)) are known, also the discounted continuation values(discounted from d4) are known, 
+then 2 regression(it could be linear, polynomial, or other types) of execution values(on d4) against rates levels(on d4) is done, one is execution values, another is discounted continuation values, thus given a certain rate level, we know the expected execution value of the callable and expected discounted continuous values on d3.
+for each path on d3, make the decision of executing the callable or not based on if expected execution value > expected discounted continuous values or not. then callable values on d3 are updated correspondingly(either swap values - strike or discounted continuation value).
+
+on d2, d1, do the same as d3,
+then on d0, discount d1 values for each path, then take average of all path-wise callable values which is the callable price.
 
 
 
