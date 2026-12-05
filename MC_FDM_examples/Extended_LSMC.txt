@@ -1,20 +1,31 @@
 Extended Least Squares Monte Carlo (LSMC) on Embedded American/Bermudan.
 
-Typical Products: Bermuda style callable swaps 
-LMSC advantage over FDM: works better if multiple factors(FDM cannot scale with multi dimension>2)
-what is known(or predefined) for simulation: rate model, execution dates, strike
-Purpose of Extended Least Squares regression(2 regressions): they are used for decision making, either execution or continue
+Typical Products: Bermuda style derivatives
+
+LMSC advantage over FDM: works better if multiple factors(FDM doesnt scale well with multi dimension>2, computationally heavy)
+
+Predefined information for simulation:
+Interest rate model and calibrated parameters.
+Swap cash flow specifications.
+Initial market conditions.
+Exercise dates.
+Contractual call price.
+Swap maturity date.
+
+Purpose of Extended Least Squares regressions(2 regressions): they are used for decision making, either execution or continue
 
 
-simulation process(simplified example of Bermuda callable swap):
-4 simulation paths for rates
-set 4 option execution dates d1, d2, d3, d4(final one)
-start date d0
-strike C
+simulation process(simplified example of Bermuda callable swap(Callable swap — the right to terminate a swap)):
+4 simulated interest rate paths.
+4 option exercise dates: d1, d2, d3, d4.
+Valuation date: d0.
+Contractual call price: C.
+Swap maturity date: T ≥ d4.
+
 
 rates:
-         d0  d1    d2    d3    d4
-path1 |      r11   r12    r13   r14 |
+         d0   d1    d2    d3    d4
+path1 | r10  r11   r12   r13   r14 |
 path2 |      to fill |
 path3 |      to fill |
 path4 |      to fill |
@@ -38,14 +49,14 @@ path4 |      to fill |
 
 
 on d4(the final execution date)
-for each path, the on-going rates are known, remaining interest pays are known, thus swap values are known on d4, then the execution values(max(swap value - strike, 0)) are known,
+for each path, the on-going rates are known, remaining interest pays are known, thus swap values are known on d4, then the execution values(swap value - C, payoff for a callable being executed) are known,
 then 1 regression(it could be linear, polynomial, or other types) of execution values(on d4) against rates levels(on d4) is done, thus given a certain rate level, we know the expected execution value of the callable.
 for each path on d4, make the decision of executing the callable or not based on if expected execution value >0 or not. then callable values on d4 are updated correspondingly.
 
 
 on d3
-for each path, the on-going rates are known, remaining interest pays(before d4) are known, thus swap values are known on d3, then the execution values(max(swap value - strike, 0)) are known, also the discounted continuation values(discounted from d4) are known, 
-then 2 regression(it could be linear, polynomial, or other types) of execution values(on d4) against rates levels(on d4) is done, one is execution values, another is discounted continuation values, thus given a certain rate level, we know the expected execution value of the callable and expected discounted continuous values on d3.
+for each path, the on-going rates are known, remaining interest pays(up to swap termination day) are known, thus swap values are known on d3, then the execution values(swap value - C, payoff for a callable being executed) are known, also the discounted continuation values(discounted from d4) are known, 
+then 2 regression(it could be linear, polynomial, or other types) of execution values(on d3) against rates levels(on d3) is done, one is execution values, another is discounted continuation values, thus given a certain rate level, we know the expected execution value of the callable and expected discounted continuous values on d3.
 for each path on d3, make the decision of executing the callable or not based on if expected execution value > expected discounted continuous values or not. then callable values on d3 are updated correspondingly(either swap values - strike or discounted continuation value).
 
 on d2, d1, do the same as d3,
