@@ -2,7 +2,7 @@ Extended Least Squares Monte Carlo (LSMC) on Embedded American/Bermudan.
 
 Typical Products: Bermuda style derivatives
 
-LMSC advantage over FDM: works better if multiple factors(FDM doesnt scale well with multi dimension>2, computationally heavy)
+LSMC's advantage over FDM: FDM doesnt scale well with multi dimension>2(computationally heavy), for LSMC, it only needs to do multi-factor regression.
 
 Predefined information for simulation:
 Interest rate model and calibrated parameters.
