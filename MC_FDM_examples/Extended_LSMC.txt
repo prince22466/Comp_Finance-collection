@@ -55,7 +55,7 @@ for each path on d4, make the decision of executing the callable or not based on
 
 
 on d3
-for each path, the on-going rates are known, remaining interest pays(up to swap termination day) are known, thus swap values are known on d3, then the execution values(swap value - C, payoff for a callable being executed) are known, also the discounted continuation values(discounted from d4) are known, 
+for each path, the on-going rates are known, remaining interest pays(up to swap maturity) are known, thus swap values are known on d3, then the execution values(swap value - C, payoff for a callable being executed) are known, also the discounted continuation values(discounted from d4) are known, 
 then 2 regression(it could be linear, polynomial, or other types) of execution values(on d3) against rates levels(on d3) is done, one is execution values, another is discounted continuation values, thus given a certain rate level, we know the expected execution value of the callable and expected discounted continuous values on d3.
 for each path on d3, make the decision of executing the callable or not based on if expected execution value > expected discounted continuous values or not. then callable values on d3 are updated correspondingly(either swap values - strike or discounted continuation value).
 
